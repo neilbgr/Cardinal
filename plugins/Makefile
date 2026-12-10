@@ -1401,6 +1401,67 @@ MINIPLUGIN_FILES += kathode/src/KathodeDisplay.cpp
 MINIPLUGIN_FILES += kathode/src/plugin.cpp
 
 # --------------------------------------------------------------
+# Tessera
+
+# C++17; keeps double literals double (timing maths, as upstream builds it); vendored header-only libs
+TESSERA_FLAGS  = $(filter-out -fsingle-precision-constant,$(filter-out -std=gnu++11,$(BUILD_CXX_FLAGS)))
+TESSERA_FLAGS += -std=gnu++17
+TESSERA_FLAGS += -Wno-missing-field-initializers
+TESSERA_FLAGS += -isystem Tessera/vendor/signalsmith-stretch
+TESSERA_FLAGS += -isystem Tessera/vendor/signalsmith-linear/include
+TESSERA_FLAGS += -isystem Tessera/vendor/dr_libs
+
+# its own dr_wav/dr_flac/dr_mp3 implementation (src/audio/DrLibs.cpp) must not clash with the copies in other
+# packs and in Carla: every public symbol gets a tessera_ prefix
+TESSERA_DRLIBS  = drflac_close drflac_free drflac_init_cuesheet_track_iterator \
+	drflac_init_vorbis_comment_iterator drflac_next_cuesheet_track drflac_next_vorbis_comment drflac_open \
+	drflac_open_and_read_pcm_frames_f32 drflac_open_and_read_pcm_frames_s16 drflac_open_and_read_pcm_frames_s32 \
+	drflac_open_file drflac_open_file_and_read_pcm_frames_f32 drflac_open_file_and_read_pcm_frames_s16 \
+	drflac_open_file_and_read_pcm_frames_s32 drflac_open_file_w drflac_open_file_with_metadata \
+	drflac_open_file_with_metadata_w drflac_open_memory drflac_open_memory_and_read_pcm_frames_f32 \
+	drflac_open_memory_and_read_pcm_frames_s16 drflac_open_memory_and_read_pcm_frames_s32 \
+	drflac_open_memory_with_metadata drflac_open_relaxed drflac_open_with_metadata \
+	drflac_open_with_metadata_relaxed drflac_read_pcm_frames_f32 drflac_read_pcm_frames_s16 \
+	drflac_read_pcm_frames_s32 drflac_seek_to_pcm_frame drflac_version drflac_version_string \
+	drmp3_bind_seek_table drmp3_calculate_seek_points drmp3_free drmp3_get_mp3_and_pcm_frame_count \
+	drmp3_get_mp3_frame_count drmp3_get_pcm_frame_count drmp3_init drmp3_init_file drmp3_init_file_w \
+	drmp3_init_file_with_metadata drmp3_init_file_with_metadata_w drmp3_init_memory \
+	drmp3_init_memory_with_metadata drmp3_malloc drmp3_open_and_read_pcm_frames_f32 \
+	drmp3_open_and_read_pcm_frames_s16 drmp3_open_file_and_read_pcm_frames_f32 \
+	drmp3_open_file_and_read_pcm_frames_s16 drmp3_open_memory_and_read_pcm_frames_f32 \
+	drmp3_open_memory_and_read_pcm_frames_s16 drmp3_read_pcm_frames_f32 drmp3_read_pcm_frames_s16 \
+	drmp3_seek_to_pcm_frame drmp3_uninit drmp3_version drmp3_version_string drmp3dec_decode_frame \
+	drmp3dec_f32_to_s16 drmp3dec_init drwav_alaw_to_f32 drwav_alaw_to_s16 drwav_alaw_to_s32 drwav_bytes_to_f32 \
+	drwav_bytes_to_s16 drwav_bytes_to_s32 drwav_bytes_to_s64 drwav_bytes_to_u16 drwav_bytes_to_u32 \
+	drwav_bytes_to_u64 drwav_f32_to_s16 drwav_f32_to_s32 drwav_f64_to_f32 drwav_f64_to_s16 drwav_f64_to_s32 \
+	drwav_fmt_get_format drwav_fourcc_equal drwav_free drwav_get_cursor_in_pcm_frames \
+	drwav_get_length_in_pcm_frames drwav_guid_equal drwav_init drwav_init_ex drwav_init_file drwav_init_file_ex \
+	drwav_init_file_ex_w drwav_init_file_w drwav_init_file_with_metadata drwav_init_file_with_metadata_w \
+	drwav_init_file_write drwav_init_file_write_sequential drwav_init_file_write_sequential_pcm_frames \
+	drwav_init_file_write_sequential_pcm_frames_w drwav_init_file_write_sequential_w drwav_init_file_write_w \
+	drwav_init_memory drwav_init_memory_ex drwav_init_memory_with_metadata drwav_init_memory_write \
+	drwav_init_memory_write_sequential drwav_init_memory_write_sequential_pcm_frames drwav_init_with_metadata \
+	drwav_init_write drwav_init_write_sequential drwav_init_write_sequential_pcm_frames \
+	drwav_init_write_with_metadata drwav_mulaw_to_f32 drwav_mulaw_to_s16 drwav_mulaw_to_s32 \
+	drwav_open_and_read_pcm_frames_f32 drwav_open_and_read_pcm_frames_s16 drwav_open_and_read_pcm_frames_s32 \
+	drwav_open_file_and_read_pcm_frames_f32 drwav_open_file_and_read_pcm_frames_f32_w \
+	drwav_open_file_and_read_pcm_frames_s16 drwav_open_file_and_read_pcm_frames_s16_w \
+	drwav_open_file_and_read_pcm_frames_s32 drwav_open_file_and_read_pcm_frames_s32_w \
+	drwav_open_memory_and_read_pcm_frames_f32 drwav_open_memory_and_read_pcm_frames_s16 \
+	drwav_open_memory_and_read_pcm_frames_s32 drwav_read_pcm_frames drwav_read_pcm_frames_be \
+	drwav_read_pcm_frames_f32 drwav_read_pcm_frames_f32be drwav_read_pcm_frames_f32le drwav_read_pcm_frames_le \
+	drwav_read_pcm_frames_s16 drwav_read_pcm_frames_s16be drwav_read_pcm_frames_s16le drwav_read_pcm_frames_s32 \
+	drwav_read_pcm_frames_s32be drwav_read_pcm_frames_s32le drwav_read_raw drwav_s16_to_f32 drwav_s16_to_s32 \
+	drwav_s24_to_f32 drwav_s24_to_s16 drwav_s24_to_s32 drwav_s32_to_f32 drwav_s32_to_s16 drwav_seek_to_pcm_frame \
+	drwav_take_ownership_of_metadata drwav_target_write_size_bytes drwav_u8_to_f32 drwav_u8_to_s16 \
+	drwav_u8_to_s32 drwav_uninit drwav_version drwav_version_string drwav_write_pcm_frames \
+	drwav_write_pcm_frames_be drwav_write_pcm_frames_le drwav_write_raw
+TESSERA_FLAGS += $(foreach s,$(TESSERA_DRLIBS),-D$(s)=tessera_$(s))
+
+# sources live up to 3 folders deep
+PLUGIN_FILES += $(wildcard Tessera/src/*.cpp Tessera/src/*/*.cpp Tessera/src/*/*/*.cpp)
+
+# --------------------------------------------------------------
 # unless_modules
 
 PLUGIN_FILES += $(filter-out unless_modules/src/unless.cpp,$(wildcard unless_modules/src/*.cpp))
@@ -1555,6 +1616,11 @@ VOXGLITCH_CUSTOM_PER_FILE = AudioBuffer GateSequencer Grain SamplePlayer Sequenc
 # WhatTheRack
 
 PLUGIN_FILES += $(filter-out WhatTheRack/src/WhatTheRack.cpp,$(wildcard WhatTheRack/src/*.cpp))
+
+# --------------------------------------------------------------
+# Wireworks
+
+PLUGIN_FILES += $(filter-out Wireworks/src/plugin.cpp,$(wildcard Wireworks/src/*.cpp))
 
 # --------------------------------------------------------------
 # WSTD-Drums
@@ -4255,6 +4321,31 @@ $(BUILD_DIR)/WhatTheRack/%.cpp.o: WhatTheRack/%.cpp
 	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
 		$(foreach m,$(WHATTHERACK_CUSTOM),$(call custom_module_names,$(m),WhatTheRack)) \
 		-DpluginInstance=pluginInstance__WhatTheRack
+
+$(BUILD_DIR)/Wireworks/%.cpp.o: Wireworks/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
+		-DpluginInstance=pluginInstance__Wireworks
+
+$(BUILD_DIR)/Tessera/src/plugin.cpp.o: Tessera/src/plugin.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(TESSERA_FLAGS) -c -o $@ \
+		-DpluginInstance=pluginInstance__Tessera \
+		-Dinit=init__Tessera \
+		-DsettingsToJson=settingsToJson__Tessera \
+		-DsettingsFromJson=settingsFromJson__Tessera \
+		-DSKIP_MINGW_FORMAT
+
+$(BUILD_DIR)/Tessera/%.cpp.o: Tessera/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(TESSERA_FLAGS) -c -o $@ \
+		-DpluginInstance=pluginInstance__Tessera \
+		-DsettingsToJson=settingsToJson__Tessera \
+		-DsettingsFromJson=settingsFromJson__Tessera \
+		-DSKIP_MINGW_FORMAT
 
 $(BUILD_DIR)/WSTD-Drums/%.cpp.o: WSTD-Drums/%.cpp
 	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"

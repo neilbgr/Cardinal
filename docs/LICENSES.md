@@ -97,12 +97,14 @@ Below follows a list of all code licenses used in Cardinal and linked submodules
 | Stoermelder Pack-One    | GPL-3.0-or-later         | |
 | Submit                  | GPL-3.0-only             | |
 | Surge XT                | GPL-3.0-or-later         | |
+| Tessera                 | GPL-3.0-or-later         | |
 | unless_modules          | GPL-3.0-or-later         | |
 | Valley                  | GPL-3.0-or-later         | |
 | Venom                   | GPL-3.0-or-later         | |
 | Voxglitch               | GPL-3.0-or-later         | |
 | WSTD-Drums              | CC0-1.0                  | |
 | WhatTheRack             | WTFPL                    | |
+| Wireworks               | GPL-3.0-or-later         | Declared in plugin.json, no license file upstream |
 | ZetaCarinae             | GPL-3.0-or-later         | |
 | ZZC                     | GPL-3.0-or-later         | |
 
@@ -278,6 +280,9 @@ Below is a list of artwork licenses from plugins
 | surgext/*                               | GPL-3.0-or-later | |
 | surgext/xt/*                            | CC-BY-NC-SA-4.0  | |
 | surgext/xt/fonts/quicksand/*            | OFL-1.1-RFN      | |
+| Tessera/*                               | GPL-3.0-or-later | No artwork specific license provided |
+| Tessera/fonts/Inter-*.ttf               | OFL-1.1          | |
+| Tessera/fonts/JetBrainsMono-Regular.ttf | OFL-1.1          | |
 | unless_modules/*                        | CC-BY-NC-ND-4.0  | |
 | unless_modules/font/CuteFont-Regular.ttf| OFL-1.1          | |
 | unless_modules/font/Terminus.ttf        | GPL-2.0-or-later | [Starting from v4.32, font license is OFL-1.1](https://files.ax86.net/terminus-ttf/#license) |
@@ -290,6 +295,8 @@ Below is a list of artwork licenses from plugins
 | voxglitch/ShareTechMono-Regular.ttf     | OFL-1.1-RFN      | |
 | WhatTheRack/*                           | WTFPL            | |
 | WhatTheRack/BoomButton/*                | CC-BY-3.0        | |
+| Wireworks/*                             | GPL-3.0-or-later | No artwork specific license provided |
+| Wireworks/fonts/PermanentMarker-Regular.ttf | Apache-2.0  | |
 | ZetaCarinaeModules/*                    | GPL-3.0-or-later | [Same license as source code](https://github.com/mhampton/ZetaCarinaeModules/issues/8) |
 | ZZC/*                                   | CC-BY-NC-SA-4.0  | |
 | ZZC/panels/*                            | CC-BY-NC-SA-4.0  | The ZZC Logo is Copyright (c) 2019 Sergey Ukolov and cannot be used in derivative works; Cardinal's use does not officially constitute derivative work. |

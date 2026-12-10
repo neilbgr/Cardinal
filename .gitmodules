@@ -299,3 +299,9 @@
 [submodule "plugins/kathode"]
 	path = plugins/kathode
 	url = https://github.com/ketodin/kathode.git
+[submodule "plugins/Wireworks"]
+	path = plugins/Wireworks
+	url = https://github.com/triode-the-andrewsarchus/vcv-wireworks.git
+[submodule "plugins/Tessera"]
+	path = plugins/Tessera
+	url = https://github.com/elisvathi/tessera.git

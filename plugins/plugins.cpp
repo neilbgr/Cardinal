@@ -911,6 +911,9 @@ void StoermelderSettings::readFromJson() {}
 void surgext_rack_initialize();
 void surgext_rack_update_theme();
 
+// Tessera
+#include "Tessera/src/plugin.hpp"
+
 // unless_modules
 #include "unless_modules/src/unless.hpp"
 
@@ -931,6 +934,9 @@ namespace Venom
 
 // WhatTheRack
 #include "WhatTheRack/src/WhatTheRack.hpp"
+
+// Wireworks
+#include "Wireworks/src/plugin.hpp"
 
 // WSTD-Drums
 #include "WSTD-Drums/src/WSTD_Drums.hpp"
@@ -1045,11 +1051,13 @@ Plugin* pluginInstance__StarlingVia;
 Plugin* pluginInstance__stocaudio;
 extern Plugin* pluginInstance__stoermelder_p1;
 Plugin* pluginInstance__surgext;
+extern Plugin* pluginInstance__Tessera;
 Plugin* pluginInstance__unless_modules;
 Plugin* pluginInstance__ValleyAudio;
 Plugin* pluginInstance__Venom;
 Plugin* pluginInstance__Voxglitch;
 Plugin* pluginInstance__WhatTheRack;
+Plugin* pluginInstance__Wireworks;
 extern Plugin* pluginInstance__WSTD_Drums;
 Plugin* pluginInstance__ZetaCarinaeModules;
 Plugin* pluginInstance__ZZC;
@@ -3551,6 +3559,21 @@ static void initStatic__surgext()
     }
 }
 
+static void initStatic__Tessera()
+{
+    Plugin* const p = new Plugin;
+    pluginInstance__Tessera = p;
+
+    const StaticPluginLoader spl(p, "Tessera");
+    if (spl.ok())
+    {
+        p->addModel(modelTessera);
+        p->addModel(modelTrackOut);
+        p->addModel(modelDrumOut);
+        p->addModel(modelAutoOut);
+    }
+}
+
 static void initStatic__unless_modules()
 {
     Plugin* const p = new Plugin;
@@ -3723,6 +3746,19 @@ static void initStatic__WhatTheRack()
     }
 }
 
+static void initStatic__Wireworks()
+{
+    Plugin* const p = new Plugin;
+    pluginInstance__Wireworks = p;
+
+    const StaticPluginLoader spl(p, "Wireworks");
+    if (spl.ok())
+    {
+        p->addModel(CableTies::modelCableTie);
+        p->addModel(CableTies::modelCablePegs);
+    }
+}
+
 static void initStatic__WSTD_Drums()
 {
     Plugin* const p = new Plugin;
@@ -3870,11 +3906,13 @@ void initStaticPlugins()
     initStatic__stocaudio();
     initStatic__stoermelder_p1();
     initStatic__surgext();
+    initStatic__Tessera();
     initStatic__unless_modules();
     initStatic__ValleyAudio();
     initStatic__Venom();
     initStatic__Voxglitch();
     initStatic__WhatTheRack();
+    initStatic__Wireworks();
     initStatic__WSTD_Drums();
     initStatic__ZetaCarinaeModules();
     initStatic__ZZC();
