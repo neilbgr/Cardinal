@@ -6,7 +6,8 @@ For the changes inside each pack, see its own changelog:
 [AmbientModules](https://github.com/neilbgr/AmbientModules/blob/main/CHANGELOG.md),
 [Aluminium](https://github.com/neilbgr/Aluminium/blob/main/CHANGELOG.md).
 
-## 26.02-nb9 (unreleased)
+## 26.02-nb9 (2026-12-11)
+- New pack: Atomic 2.0.9 (SEQ, CLK, QNT, CV, ATN, TRG, POLY, MIX, CRV, RIG, GAP): modules that bond when pushed edge to edge. Rig files are opened and saved through Cardinal's file browser, which has no folder picker: pick any file in the folder.
 - New pack: Wireworks 2.0.0 (Cable-Tie, Pegs).
 - New pack: Tessera 2.1.1 (Roll, Track Out, Drum Out, Auto Out). MIDI input and audio go through Cardinal's host; MIDI clip controllers are disabled; global settings are not saved.
 

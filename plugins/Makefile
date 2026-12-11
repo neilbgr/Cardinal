@@ -1401,6 +1401,22 @@ MINIPLUGIN_FILES += kathode/src/KathodeDisplay.cpp
 MINIPLUGIN_FILES += kathode/src/plugin.cpp
 
 # --------------------------------------------------------------
+# Atomic
+
+# C++17 and upstream's floating-point flags (sdk.mk); keeps double literals double
+ATOMIC_FLAGS  = $(filter-out -fsingle-precision-constant,$(filter-out -std=gnu++11,$(BUILD_CXX_FLAGS)))
+ATOMIC_FLAGS += -std=gnu++17
+ATOMIC_FLAGS += -fno-unsafe-math-optimizations -fno-signed-zeros -fno-trapping-math -ffp-contract=fast
+
+# global types also defined by other packs (a clash there is silent: one vtable or inline body wins for both)
+ATOMIC_CUSTOM = CV Choice ChoiceQuantity Clock ClockWidget Divider FreqQuantity GainQuantity Glide Head Held Host \
+	IconButton Latch LevelQuantity Line Mapping ModeButton Node OutPort Panel PolyWidget Probe Pulse Ratio Scale Seq \
+	SlewQuantity Spec SpinLock Stack Stage Tile Tone Walk Writer modelClock
+
+# release form only: the dev modules (Harness, Nudge) stay out, as in upstream's Makefile
+PLUGIN_FILES += $(filter-out Atomic/src/Harness.cpp Atomic/src/Nudge.cpp,$(wildcard Atomic/src/*.cpp))
+
+# --------------------------------------------------------------
 # Tessera
 
 # C++17; keeps double literals double (timing maths, as upstream builds it); vendored header-only libs
@@ -1779,6 +1795,9 @@ RESOURCE_FILES = \
 RESOURCE_FILES += $(wildcard */presets)
 RESOURCE_FILES += $(wildcard Orbits/res/*.json)
 RESOURCE_FILES += ArableInstruments/res/Joni.png
+RESOURCE_FILES += Atomic/res/palette.json
+RESOURCE_FILES += Atomic/rigs
+RESOURCE_FILES += Atomic/window.json
 RESOURCE_FILES += BaconPlugs/res/Keypunch029.json
 RESOURCE_FILES += BaconPlugs/res/midi/chopin
 RESOURCE_FILES += BaconPlugs/res/midi/debussy
@@ -4327,6 +4346,15 @@ $(BUILD_DIR)/Wireworks/%.cpp.o: Wireworks/%.cpp
 	@echo "Compiling $<"
 	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
 		-DpluginInstance=pluginInstance__Wireworks
+
+$(BUILD_DIR)/Atomic/%.cpp.o: Atomic/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(ATOMIC_FLAGS) -c -o $@ \
+		$(foreach m,$(ATOMIC_CUSTOM),-D$(m)=$(m)__Atomic) \
+		-DpluginInstance=pluginInstance__Atomic \
+		-Dinit=init__Atomic \
+		-DSKIP_MINGW_FORMAT
 
 $(BUILD_DIR)/Tessera/src/plugin.cpp.o: Tessera/src/plugin.cpp
 	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"

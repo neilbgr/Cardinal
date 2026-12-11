@@ -26,6 +26,7 @@ Below follows a list of all code licenses used in Cardinal and linked submodules
 | Arable Instruments      | GPL-3.0-or-later         | |
 | Aria Salvatrice         | GPL-3.0-or-later         | |
 | AS                      | MIT                      | |
+| Atomic                  | GPL-3.0-or-later         | |
 | Audible Instruments     | GPL-3.0-or-later         | |
 | Autinn                  | GPL-3.0-or-later         | |
 | Axioma                  | GPL-3.0-or-later         | |
@@ -144,6 +145,8 @@ Below is a list of artwork licenses from plugins
 | AriaModules/components/*                | WTFPL            | |
 | AriaModules/dseg/*                      | OFL-1.1-RFN      | |
 | AriaModules/lcd/Fixed_v01/*             | Custom           | See [LICENSE.txt](../plugins/AriaModules/res/lcd/Fixed_v01/LICENSE.txt) |
+| Atomic/*                                | GPL-3.0-or-later | Panels drawn in code |
+| Atomic/fonts/Nunito-ExtraBold.ttf       | OFL-1.1          | |
 | AriaModules/lcd/piano/*                 | WTFPL            | |
 | AriaModules/signature/*                 | Custom           | Removal required if modifying other files without author's permission |
 | AS/*                                    | CC-BY-NC-ND-4.0  | The AS Logo/Monogram is Copyright (c) 2017 Alfredo Santamaria and cannot be used in derivative works; Cardinal has [explicit permission](https://github.com/AScustomWorks/AS/issues/60#issuecomment-1133488586) for its use. |

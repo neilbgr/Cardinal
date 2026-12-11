@@ -1051,6 +1051,10 @@ Plugin* pluginInstance__StarlingVia;
 Plugin* pluginInstance__stocaudio;
 extern Plugin* pluginInstance__stoermelder_p1;
 Plugin* pluginInstance__surgext;
+// Atomic: its own plugin.cpp (built as init__Atomic) registers the models and reads window.json; its header isn't
+// included here, its global names would clash with other packs'
+extern Plugin* pluginInstance__Atomic;
+extern "C" void init__Atomic(Plugin* p); // C linkage, as Rack declares init() (plugin/callbacks.hpp)
 extern Plugin* pluginInstance__Tessera;
 Plugin* pluginInstance__unless_modules;
 Plugin* pluginInstance__ValleyAudio;
@@ -3559,6 +3563,18 @@ static void initStatic__surgext()
     }
 }
 
+static void initStatic__Atomic()
+{
+    Plugin* const p = new Plugin;
+    pluginInstance__Atomic = p;
+
+    const StaticPluginLoader spl(p, "Atomic");
+    if (spl.ok())
+    {
+        init__Atomic(p);
+    }
+}
+
 static void initStatic__Tessera()
 {
     Plugin* const p = new Plugin;
@@ -3906,6 +3922,7 @@ void initStaticPlugins()
     initStatic__stocaudio();
     initStatic__stoermelder_p1();
     initStatic__surgext();
+    initStatic__Atomic();
     initStatic__Tessera();
     initStatic__unless_modules();
     initStatic__ValleyAudio();
