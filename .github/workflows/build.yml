@@ -43,6 +43,9 @@ jobs:
           curl -sLO https://launchpad.net/~kxstudio-debian/+archive/ubuntu/toolchain/+files/git-man_2.34.1-1ubuntu1~bpo20.04.1~ppa1_all.deb
           dpkg -i *.deb
           rm *.deb
+          # git 2.34 drops GIT_CONFIG_COUNT/KEY/VALUE when cloning nested submodules
+          git config --global url.https://github.com/xiph/speexdsp.git.insteadOf https://gitlab.xiph.org/xiph/speexdsp.git
+          git config --global url.https://github.com/neilbgr/pffft.git.insteadOf https://bitbucket.org/jpommier/pffft.git
       - uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -422,6 +425,9 @@ jobs:
       - name: Install git
         run: |
           apt-get update -qq && apt-get install -yqq --no-install-recommends ca-certificates git openssl
+          # git 2.34 drops GIT_CONFIG_COUNT/KEY/VALUE when cloning nested submodules
+          git config --global url.https://github.com/xiph/speexdsp.git.insteadOf https://gitlab.xiph.org/xiph/speexdsp.git
+          git config --global url.https://github.com/neilbgr/pffft.git.insteadOf https://bitbucket.org/jpommier/pffft.git
       - uses: actions/checkout@v4
         with:
           submodules: recursive
