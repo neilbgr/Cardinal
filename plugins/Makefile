@@ -1407,6 +1407,8 @@ MINIPLUGIN_FILES += kathode/src/plugin.cpp
 ATOMIC_FLAGS  = $(filter-out -fsingle-precision-constant,$(filter-out -std=gnu++11,$(BUILD_CXX_FLAGS)))
 ATOMIC_FLAGS += -std=gnu++17
 ATOMIC_FLAGS += -fno-unsafe-math-optimizations -fno-signed-zeros -fno-trapping-math -ffp-contract=fast
+# no LTO: GCC 11 (CI on Ubuntu 22.04) segfaults in register allocation on Hand.hpp's onButton at link time
+ATOMIC_FLAGS += -fno-lto
 
 # global types also defined by other packs (a clash there is silent: one vtable or inline body wins for both)
 ATOMIC_CUSTOM = CV Choice ChoiceQuantity Clock ClockWidget Divider FreqQuantity GainQuantity Glide Head Held Host \
