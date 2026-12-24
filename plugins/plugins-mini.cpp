@@ -132,6 +132,8 @@ extern Model* modelLunarJoystick;
 extern Model* modelLunarPads;
 extern Model* modelLunarDetector;
 extern Model* modelLunarFilter;
+extern Model* modelLunarSH;
+extern Model* modelLunarEG;
 // cf
 extern Model* modelLABEL;
 
@@ -867,6 +869,8 @@ static void initStatic__AmbientModules()
         p->addModel(modelLunarPads);
         p->addModel(modelLunarDetector);
         p->addModel(modelLunarFilter);
+        p->addModel(modelLunarSH);
+        p->addModel(modelLunarEG);
     }
 }
 
@@ -1388,11 +1392,16 @@ static void initStatic__Venom()
         spl.removeModule("BernoulliSwitch");
         spl.removeModule("BernoulliSwitchExpander");
         spl.removeModule("Blocker");
+        spl.removeModule("BoundedVCO");
         spl.removeModule("Compare2");
         spl.removeModule("CrossFade3D");
+        spl.removeModule("DASE");
+        spl.removeModule("EnvelopeFactory");
         spl.removeModule("HQ");
         spl.removeModule("LinearBeats");
         spl.removeModule("LinearBeatsExpander");
+        spl.removeModule("LinearMerge");
+        spl.removeModule("LinearMergeExpander");
         spl.removeModule("Merge4x2");
         spl.removeModule("MergeSplit");
         spl.removeModule("MousePad");
@@ -1411,6 +1420,8 @@ static void initStatic__Venom()
         spl.removeModule("PolySHASR");
         spl.removeModule("QuadVCPolarizer");
         spl.removeModule("REXCV");
+        spl.removeModule("Random");
+        spl.removeModule("Ratio");
         spl.removeModule("Recurse");
         spl.removeModule("RecurseStereo");
         spl.removeModule("Reformation");
@@ -1419,6 +1430,9 @@ static void initStatic__Venom()
         spl.removeModule("Slew");
         spl.removeModule("SphereToXYZ");
         spl.removeModule("Split4x2");
+        spl.removeModule("SpreadMerge");
+        spl.removeModule("SpreadMergeExpander");
+        spl.removeModule("StereoMergeSplit");
         spl.removeModule("Thru");
         spl.removeModule("VCOUnit");
         spl.removeModule("VenomBlank");

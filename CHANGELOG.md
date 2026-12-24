@@ -6,6 +6,12 @@ For the changes inside each pack, see its own changelog:
 [AmbientModules](https://github.com/neilbgr/AmbientModules/blob/main/CHANGELOG.md),
 [Aluminium](https://github.com/neilbgr/Aluminium/blob/main/CHANGELOG.md).
 
+## 26.02-nb10 (2026-12-24)
+- AmbientModules 2.7.0 (was 2.5.3), with 2 new modules: LunarSH (sample & hold) and LunarEG (ADSR envelope), both also in Mini. LunarFilter can distort its send/return effects; the oscillators can drift; Blank is resizable.
+- Venom 2.17.7 (was 2.14.5), with 18 new modules: Bounded VCO, DASE, Envelope Factory, Linear Merge and its expander, Merge 4x2, Merge Split, Null Cable, Octaver, Poly Mute, Poly Prune, Random, Ratio, Rhythm Explorer CV Expander, Split 4x2, Spread Merge and its expander, Stereo Merge Split. Mini keeps its current Venom selection, updated.
+- Atomic 2.0.11 (was 2.0.9): trigger outputs can be lengthened into gates, the Optimizer lowers CPU use, a polyphonic cable plays one playhead per channel.
+- Tessera 2.1.2 (was 2.1.1): fixes a crash when a DAW reopens a project with a Roll in it.
+
 ## 26.02-nb9 (2026-12-11)
 - New pack: Atomic 2.0.9 (SEQ, CLK, QNT, CV, ATN, TRG, POLY, MIX, CRV, RIG, GAP): modules that bond when pushed edge to edge. Rig files are opened and saved through Cardinal's file browser, which has no folder picker: pick any file in the folder.
 - New pack: Wireworks 2.0.0 (Cable-Tie, Pegs).

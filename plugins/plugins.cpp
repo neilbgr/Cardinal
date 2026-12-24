@@ -1471,6 +1471,8 @@ static void initStatic__AmbientModules()
         p->addModel(modelLunarPads);
         p->addModel(modelLunarDetector);
         p->addModel(modelLunarFilter);
+        p->addModel(modelLunarSH);
+        p->addModel(modelLunarEG);
     }
 }
 
@@ -3651,15 +3653,22 @@ static void initStatic__Venom()
         p->addModel(modelVenomBernoulliSwitch);
         p->addModel(modelVenomBernoulliSwitchExpander);
         p->addModel(modelVenomBlocker);
+        p->addModel(modelVenomBoundedVCO);
         p->addModel(modelVenomBypass);
         p->addModel(modelVenomCloneMerge);
         p->addModel(modelVenomCompare2);
         p->addModel(modelVenomCrossFade3D);
+        p->addModel(modelVenomDASE);
+        p->addModel(modelVenomEnvelopeFactory);
         p->addModel(modelVenomHQ);
         p->addModel(modelVenomKnob5);
         p->addModel(modelVenomLinearBeats);
         p->addModel(modelVenomLinearBeatsExpander);
+        p->addModel(modelVenomLinearMerge);
+        p->addModel(modelVenomLinearMergeExpander);
         p->addModel(modelVenomLogic);
+        p->addModel(modelVenomMerge4x2);
+        p->addModel(modelVenomMergeSplit);
         p->addModel(modelVenomMix4);
         p->addModel(modelVenomMix4Stereo);
         p->addModel(modelVenomMixFade);
@@ -3676,22 +3685,33 @@ static void initStatic__Venom()
         p->addModel(modelVenomOscillator);
         p->addModel(modelVenomNORS_IQ);
         p->addModel(modelVenomNORSIQChord2Scale);
+        p->addModel(modelVenomNullCable);
+        p->addModel(modelVenomOctaver);
         p->addModel(modelVenomPan3D);
         p->addModel(modelVenomPolyClone);
         p->addModel(modelVenomPolyFade);
+        p->addModel(modelVenomPolyMute);
         p->addModel(modelVenomPolyOffset);
+        p->addModel(modelVenomPolyPrune);
         p->addModel(modelVenomPolySHASR);
         p->addModel(modelVenomPolyScale);
         p->addModel(modelVenomPolyUnison);
         p->addModel(modelVenomPush5);
         p->addModel(modelVenomQuadVCPolarizer);
+        p->addModel(modelVenomRandom);
+        p->addModel(modelVenomRatio);
         p->addModel(modelVenomRecurse);
         p->addModel(modelVenomRecurseStereo);
         p->addModel(modelVenomReformation);
         p->addModel(modelVenomRhythmExplorer);
+        p->addModel(modelVenomREXCV);
         p->addModel(modelVenomShapedVCA);
         p->addModel(modelVenomSlew);
         p->addModel(modelVenomSphereToXYZ);
+        p->addModel(modelVenomSplit4x2);
+        p->addModel(modelVenomSpreadMerge);
+        p->addModel(modelVenomSpreadMergeExpander);
+        p->addModel(modelVenomStereoMergeSplit);
         p->addModel(modelVenomThru);
         p->addModel(modelVenomVCAMix4);
         p->addModel(modelVenomVCAMix4Stereo);
